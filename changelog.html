@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=635c5482e65e7b04ff08" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=635c5482e65e7b04ff08" />
 
-    <script src="_static/documentation_options.js?v=8526e538"></script>
+    <script src="_static/documentation_options.js?v=781d977e"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script>DOCUMENTATION_OPTIONS.pagename = 'changelog';</script>
@@ -388,6 +388,12 @@
 <ul>
 <li><p>Fix <code class="docutils literal notranslate"><span class="pre">to_num</span></code> for real kinds dropping the exponent when the integer
 part is longer than the digits read into the accumulator.</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">to_num</span></code> for real kinds losing digits, or returning zero, when the
+number starts with many zeros, such as <code class="docutils literal notranslate"><span class="pre">0.000000000000000001234567</span></code>. In
+double precision, <code class="docutils literal notranslate"><span class="pre">to_num</span></code> also no longer overflows on 19-digit numbers
+such as <code class="docutils literal notranslate"><span class="pre">9999999999999999999</span></code>.</p></li>
+<li><p>Fix <code class="docutils literal notranslate"><span class="pre">to_num</span></code> for double and higher precision returning zero for numbers
+close to the smallest representable ones, such as <code class="docutils literal notranslate"><span class="pre">1e-310</span></code>.</p></li>
 </ul>
 </li>
 <li><p>Change in module <code class="docutils literal notranslate"><span class="pre">stdlib_linalg_iterative_solvers</span></code></p>
